@@ -56,6 +56,7 @@ header.h a.back:hover{text-decoration:underline;}
 .card .ttl{font-weight:700;color:var(--navy);font-size:.96rem;}
 .card .badge{font-size:.6rem;font-weight:700;color:#fff;background:var(--navy);padding:1px 7px;border-radius:999px;letter-spacing:.04em;}
 .card .badge.sokuho{background:#a06a00;}
+.card .badge.draft{background:#b83a25;}
 .card .cat{font-size:.68rem;color:var(--muted);}
 .card .who{margin:7px 0 0;font-size:.76rem;color:var(--navy);font-weight:700;}
 .card .snip{margin:5px 0 0;font-size:.84rem;color:var(--text);line-height:1.7;
@@ -170,6 +171,7 @@ header.h a.back:hover{text-decoration:underline;}
     <div class="facets" id="srcFacets">
       <button class="facet is-active" data-src="all">すべて</button>
       <button class="facet" data-src="official">公式版のみ</button>
+      <button class="facet" data-src="draft">未定稿のみ</button>
       <button class="facet" data-src="sokuho">速報版のみ</button>
     </div>
   </div>
@@ -262,7 +264,8 @@ header.h a.back:hover{text-decoration:underline;}
     var list=DATA.records.filter(function(r){
       if(activeCat!=='all' && r.cat!==activeCat) return false;
       if(activeSrc==='official' && !r.official) return false;
-      if(activeSrc==='sokuho' && r.official) return false;
+      if(activeSrc==='draft' && !r.draft) return false;
+      if(activeSrc==='sokuho' && (r.official || r.draft)) return false;
       if(!terms.length) return true;
       var h=hay(r);
       return terms.every(function(t){ return h.indexOf(t)>=0; });
@@ -294,7 +297,9 @@ header.h a.back:hover{text-decoration:underline;}
         +'<div class="row1">'
           +'<span class="date">'+esc(r.date)+'</span>'
           +'<span class="ttl">'+esc(r.meeting)+'</span>'
-          +(r.official?'<span class="badge">公式</span>':'<span class="badge sokuho">速報</span>')
+          +(r.official?'<span class="badge">公式</span>'
+            :r.draft?'<span class="badge draft">未定稿</span>'
+            :'<span class="badge sokuho">速報</span>')
           +'<span class="cat">'+esc(r.cat)+'</span>'
         +'</div>'
         +(who?'<p class="who">'+esc(who.replace(/^◯/,''))+' の発言</p>':'')
