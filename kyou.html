@@ -69,6 +69,14 @@ h1,h2,h3{font-family:var(--fh);text-wrap:balance;margin:0}
 .empty{padding:30px 4px 16px;font-family:var(--fh)}
 .empty .big{font-size:24px;font-weight:900;margin-bottom:6px}
 .empty p{margin:4px 0;color:var(--muted);font-family:var(--fb);font-size:14px}
+/* 一般質問の無い定例会(DATA.latest)の会議のある日 */
+.lplan{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
+.lplan li{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-family:var(--fb);font-size:14px;color:var(--ink)}
+.lplan .ld{font-family:var(--fh);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lplan .ln{display:block;color:var(--muted);font-size:12.5px}
+.lplan li.now{background:var(--surface);box-shadow:inset 3px 0 0 var(--amber-deep);padding-left:10px}
+.lplan li.now .ld::after{content:"きょう";display:block;font-size:11.5px;color:var(--amber-text)}
+.prevnote{margin:44px 0 -28px;padding:12px 16px;border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:6px;background:var(--card);color:var(--ink);font-family:var(--fh);font-weight:700;font-size:14.5px}
 /* sections */
 section{margin-top:52px}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
@@ -340,6 +348,8 @@ body{background:var(--gx-ground);font-family:var(--gx-sans)}
 
   <div class="board" id="board" aria-live="polite"></div>
 
+  <p class="prevnote" id="prevnote" hidden></p>
+
   <section id="days">
     <div class="sec-head"><h2>4日間の登壇順と通告した質問</h2><div class="note">順番・日付は「予定」。都合で入れ替わることがあります</div></div>
     <div class="tabs" role="tablist" id="tabs"></div>
@@ -379,7 +389,7 @@ body{background:var(--gx-ground);font-family:var(--gx-sans)}
       <div class="card">
         <h3>一般質問とは</h3>
         <p class="q">「議案に関係なく、市政全般について、議員が市長などの執行機関の考えや方針を自由に問いただすことができます」(市議会サイト「議会のしくみ」)</p>
-        <p>年4回(3・6・9・12月)の定例会ごとに行われ、今回は24人の議員のうち23人が質問します(議長は含みません)。1人あたり質問と答弁を合わせておよそ60分です。</p>
+        <p id="q-howmany">年4回(3・6・9・12月)の定例会ごとに行われ、今回は24人の議員のうち23人が質問します(議長は含みません)。1人あたり質問と答弁を合わせておよそ60分です。</p>
       </div>
       <div class="card">
         <h3>「通告」とは</h3>
@@ -396,7 +406,7 @@ body{background:var(--gx-ground);font-family:var(--gx-sans)}
   </section>
 
   <section id="sources" class="src">
-    <div class="sec-head"><h2 style="color:var(--ink)">出典</h2><div class="note">すべて小金井市公式サイト。取得日 2026年9月7日(令和8年9月7日)</div></div>
+    <div class="sec-head"><h2 style="color:var(--ink)">出典</h2><div class="note" id="src-note">すべて小金井市公式サイト。取得日 2026年9月7日(令和8年9月7日)</div></div>
     <ol id="src-list"></ol>
     <p>通告書はスキャンPDFのため、表題は原本を読んで写しました。判読しにくい小項目は省略しています。会派名は「会派別所属議員名簿」(更新日 2026年8月12日)によります。開始時刻の「ごろ」は、10時開始・1人60分に休憩(12時〜13時、15時〜15時30分)をはさんで足した目安で、公式の時刻表はありません。実際の進行では前後します。</p>
   </section>
@@ -443,6 +453,22 @@ const DATA = {
     kaigirokuUrl: "https://www.city.koganei.tokyo.dbsr.jp/",
     kaihaUrl: "https://www.city.koganei.lg.jp/shisei/gikaijimukyoku/youkoso_sigikaihe/202104kaihameibo.html",
     shikumiUrl: "https://www.city.koganei.lg.jp/shisei/gikaijimukyoku/teianhoho/gikainosikumi.html"
+  },
+  /* 上の session(第3回)より後の、一般質問の無い定例会(2026-12-12 追加)。
+     日程(会期・会議名・時刻)はここに書かない。非公式会議録トップの日程ブロックと同じ正
+     gijiroku/hub/nittei/nittei_<id>.json を build.py が読んで DATA.latest に合流させる(二重管理をしない)。
+     ここに書くのは日程JSONに無い事実だけ。出典(小金井市公式サイト。2026-12-12 に再取得し、2026-12-09 取得版と sha256 が同一):
+     - 開催ポスター「令和8年第4回小金井市議会定例会を開催します」PDF … 12月10日(木)の本会議の欄に「（一般質問は行いません）」
+     - 会議日割表(案)(令和8年12月7日登録) … 12/10〜12/18 の9日間に一般質問の日がない
+     - 「令和8年下期(7月から12月まで)」ページ … 第4回の一般質問(通告書)PDFは置かれていない(同じ取り出し方で第3回の通告書PDFは見つかる)
+     会期中・閉会後は、ページ上部のボードにこちらを出し、下の登壇順・記録は「前回の定例会」として残す。
+     注意: daily_update.py と refresh_rec.py は data.js の最初の start / end / qDays を読む。ここにそれらのキーを書かない */
+  latest: {
+    id: "r8-4",
+    noQ: true,
+    noQNote: "開催ポスターの12月10日(木)本会議の欄に「一般質問は行いません」とあり、会議日割表(案)の9日間にも一般質問の日はありません。",
+    posterUrl: "https://www.city.koganei.lg.jp/shisei/gikaijimukyoku/teireirinji/reiwa8_gikai/reiwa8yotei_gikai/r8simoki.files/R8.4posta.pdf",
+    fetched: "2026-12-12"
   },
   /* 非公式会議録(YouTubeの字幕をAIで校正した記録。市の公式会議録ではない)。
      公開先 toritarosan.github.io/Kaigiroku。2026-09-07に公開ページから機械抽出し、
@@ -689,6 +715,10 @@ DATA.rec.fetched = AUTO.fetched;
 DATA.rec.byDate = AUTO.byDate;
 DATA.members.forEach(function (m) { var a = AUTO.anchors[String(m.no)]; if (a) m.rec = a; });
 
+/* gijiroku/hub/nittei/nittei_r8-4.json(日程の正)を DATA.latest に合流させる */
+const NITTEI = {"id": "r8-4", "nickname": "12月議会", "official": "令和8年第4回小金井市議会定例会", "short": "令和8年(2026年)第4回定例会", "source": {"label": "会議日割表(案)", "registered": "2026-12-07", "fetched": "2026-12-09", "times": "開催ポスター", "pageUrl": "https://www.city.koganei.lg.jp/shisei/gikaijimukyoku/teireirinji/reiwa8_gikai/reiwa8yotei_gikai/r8simoki.html", "hiwariUrl": "https://www.city.koganei.lg.jp/shisei/gikaijimukyoku/teireirinji/reiwa8_gikai/reiwa8yotei_gikai/r8simoki.files/R8dai4hiwari.pdf"}, "days": [{"d": "2026-12-10", "kind": "本会議", "meetings": [{"name": "本会議"}], "note": "初日。会期の決定、議案の説明・質疑など。一般質問は行いません"}, {"d": "2026-12-11", "kind": "委員会", "meetings": [{"name": "厚生文教委員会", "time": "10時"}, {"name": "建設環境委員会", "time": "13時"}]}, {"d": "2026-12-12", "kind": "休会", "meetings": []}, {"d": "2026-12-13", "kind": "休会", "meetings": []}, {"d": "2026-12-14", "kind": "委員会", "meetings": [{"name": "総務企画委員会", "time": "10時"}, {"name": "予算特別委員会", "time": "13時"}]}, {"d": "2026-12-15", "kind": "委員会", "meetings": [{"name": "庁舎等建設及び公共施設マネジメント推進調査特別委員会", "time": "10時"}, {"name": "広報・広聴協議会", "time": "13時"}]}, {"d": "2026-12-16", "kind": "委員会", "meetings": [{"name": "議会運営委員会"}], "note": "本会議予備日"}, {"d": "2026-12-17", "kind": "休会", "meetings": [], "note": "議会整理日"}, {"d": "2026-12-18", "kind": "本会議", "meetings": [{"name": "本会議"}], "note": "最終日。請願・陳情・議案・議員案の採決"}]};
+Object.assign(DATA.latest, NITTEI, { start: NITTEI.days[0].d, end: NITTEI.days[NITTEI.days.length - 1].d });
+
 </script>
 <script>
 /* 3案共通のユーティリティ(日付・元号・状態判定)。答えが一意に決まる処理だけを置く */
@@ -799,9 +829,16 @@ function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp
 <script>
 (function(){
   const S = DATA.session, M = DATA.members, CAL = DATA.calendar;
+  /* session より後の、一般質問の無い定例会(日程は build.py が nittei_<id>.json から合流)。無ければ null */
+  const L = DATA.latest && DATA.latest.days ? DATA.latest : null;
   const realToday = todayJST();
   let today = realToday;
   let viewDay = null;
+  /* きょうが latest の会期に入ったか(会期中・閉会後)。入っていれば上のボードは latest、下は「前回の定例会」 */
+  function lActive(){ return !!L && today >= L.start; }
+  function lDay(d){ return L.days.find(x => x.d === d) || null; }
+  function lNext(d){ return L.days.find(x => x.d > d && x.kind !== "休会") || null; }
+  function lMeetings(x){ return x.meetings.map(mm => mm.name + (mm.time ? `(${mm.time})` : "")).join("・"); }
 
   // links
   document.getElementById("pdf-link").href = S.pdfUrl;
@@ -809,18 +846,61 @@ function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp
   document.getElementById("bocho-link").href = S.bochoUrl;
   document.getElementById("kaigiroku-link").href = S.kaigirokuUrl;
   document.getElementById("kaigiroku-link2").href = S.kaigirokuUrl;
-  document.getElementById("session-line").textContent =
-    `${S.official}(通称「${S.nickname}」) 会期 ${fmtLong(S.start)}〜${fmtLong(S.end)} ／ ${fmtWareki(S.start)}〜${fmtWareki(S.end)}`;
+  const howmany0 = document.getElementById("q-howmany").textContent;
+  function renderHeader(){
+    const X = lActive() ? L : S;
+    document.getElementById("session-line").textContent =
+      `${X.official}(通称「${X.nickname}」) 会期 ${fmtLong(X.start)}〜${fmtLong(X.end)} ／ ${fmtWareki(X.start)}〜${fmtWareki(X.end)}`;
+    /* 下の段が前回の定例会になったことを明示する */
+    const pn = document.getElementById("prevnote");
+    pn.hidden = !lActive();
+    pn.textContent = lActive() ? `ここから下は、前回の定例会(${S.short}・${S.nickname})の一般質問です。${L.nickname}(${L.short})の日程に一般質問はありません。` : "";
+    document.getElementById("q-howmany").textContent = lActive()
+      ? `年4回(3・6・9・12月)の定例会で行われます。ただし${L.nickname}(${L.short})の日程に一般質問はありません。${S.nickname}では24人の議員のうち23人が質問しました(議長は含みません)。1人あたり質問と答弁を合わせておよそ60分です。`
+      : howmany0;
+  }
 
   // date selector (確認用)
   const sel = document.getElementById("date-sel");
   const opts = [["", `きょう(${fmtMDJ(realToday)})`], ["2026-09-01", "9/1 質問前の本会議日"], ...S.qDays.map(d => [d, `${fmtMDJ(d)} 一般質問`]), ["2026-09-05", "9/5 休会日"], ["2026-09-10", "9/10 委員会の日"], ["2026-10-06", "10/6 閉会後"]];
+  if (L) {
+    const iin = L.days.find(x => x.kind === "委員会" || x.kind === "協議会");
+    opts.push([L.start, `${fmtMD(L.start)} ${L.nickname}の初日`]);
+    if (iin) opts.push([iin.d, `${fmtMD(iin.d)} ${L.nickname}の委員会の日`]);
+    opts.push([L.end, `${fmtMD(L.end)} ${L.nickname}の最終日`], [addDays(L.end, 1), `${fmtMD(addDays(L.end, 1))} ${L.nickname}の閉会後`]);
+  }
   opts.forEach(([v, l]) => { const o = document.createElement("option"); o.value = v; o.textContent = l; sel.appendChild(o); });
   sel.addEventListener("change", () => { today = sel.value || realToday; viewDay = null; renderAll(); });
 
   function speakersOf(d){ return M.filter(m => m.day === d).sort((a,b)=>a.no-b.no); }
 
+  /* 一般質問の無い定例会の会期中・閉会後のボード。日程は DATA.latest(会議日割表(案)と開催ポスター)だけから組む */
+  function renderBoardLatest(){
+    const [y,m,d] = today.split("-").map(Number);
+    const during = today <= L.end;
+    let html = `<div class="board-head">
+      <div class="bigdate">${m}/${d}<small>${weekday(today)}</small></div>
+      <div class="datelines"><div class="l1">${y}年${m}月${d}日(${weekday(today)}曜)</div><div class="l2">${fmtWareki(today)} ／ ${escapeHtml(L.short)}(${escapeHtml(L.nickname)})</div></div>
+      <div class="status quiet">${during ? "会期中・一般質問なし" : "閉会済み"}</div></div>`;
+    html += `<div class="empty">`;
+    if (during) {
+      const ce = lDay(today), nx = lNext(today);
+      html += `<div class="big">${escapeHtml(L.nickname)}の日程に一般質問はありません</div><p>${escapeHtml(L.noQNote)}</p>`;
+      html += `<p>きょうの会議: ${ce && ce.kind !== "休会" ? escapeHtml(lMeetings(ce)) : "休会"}${ce && ce.note ? "(" + escapeHtml(ce.note) + ")" : ""}</p>`;
+      if (nx) html += `<p>次の会議: ${fmtMDJ(nx.d)} ${escapeHtml(lMeetings(nx))}</p>`;
+    } else {
+      html += `<div class="big">${escapeHtml(L.nickname)}は ${fmtMDJ(L.end)} までの会期でした</div><p>この定例会の日程に一般質問はありませんでした。${escapeHtml(L.noQNote)}</p>`;
+    }
+    html += `<ol class="lplan" aria-label="${escapeHtml(L.nickname)}の会議のある日">` + L.days.filter(x => x.kind !== "休会").map(x =>
+      `<li class="${x.d === today ? "now" : ""}"><span class="ld">${fmtMDJ(x.d)}</span><span>${escapeHtml(lMeetings(x))}${x.note ? `<span class="ln">${escapeHtml(x.note)}</span>` : ""}</span></li>`).join("") + `</ol>`;
+    const src = L.source || {};
+    html += `</div><div class="board-foot"><div>${escapeHtml(L.short)} 会期 ${fmtMD(L.start)}〜${fmtMD(L.end)} · 日程は${escapeHtml(src.label || "会議日割表")}${src.registered ? `(${fmtLong(src.registered)}登録)` : ""}と開催ポスターより。変わることがあります。のっていない日は休会です</div>
+      <div class="acts"><a class="btn primary" href="${S.youtube}" target="_blank" rel="noopener">▶ ${during ? "生中継・録画" : "録画"}(YouTube)</a>${src.hiwariUrl ? `<a class="btn" href="${src.hiwariUrl}" target="_blank" rel="noopener">会議日割表PDF</a>` : ""}<a class="btn" href="${L.posterUrl}" target="_blank" rel="noopener">開催ポスターPDF</a></div></div>`;
+    document.getElementById("board").innerHTML = html;
+  }
+
   function renderBoard(){
+    if (lActive()) return renderBoardLatest();
     const st = sessionState(today, S);
     const [y,m,d] = today.split("-").map(Number);
     let html = `<div class="board-head">
@@ -841,7 +921,7 @@ function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp
       const ce = calendarEntry(today, CAL), nx = nextEvent(today, CAL), nq = nextQDay(today, S);
       html += `<div class="empty">`;
       if (st.phase === "before") html += `<div class="big">9月議会はまだ始まっていません</div><p>開会は ${fmtBoth(S.start)}。一般質問は ${S.qDays.map(fmtMDJ).join("・")} の4日間です。</p>`;
-      else if (st.phase === "after") html += `<div class="big">9月議会は ${fmtMDJ(S.end)} に閉会しました</div><p>一般質問の録画はYouTube、会議録は定例会終了後おおむね1か月半から未定稿が公開されます。</p>`;
+      else if (st.phase === "after") html += `<div class="big">9月議会は ${fmtMDJ(S.end)} に閉会しました</div><p>一般質問の録画はYouTube、会議録は定例会終了後おおむね1か月半から未定稿が公開されます。</p>${L ? `<p>次の定例会: ${escapeHtml(L.nickname)}(${escapeHtml(L.short)}) ${fmtMDJ(L.start)}〜${fmtMDJ(L.end)}。日程に一般質問はありません。</p>` : ""}`;
       else if (st.phase === "beforeQ") html += `<div class="big">きょうは一般質問の日ではありません</div><p>きょうの会議: ${ce && ce.kind!=="休会" ? escapeHtml(ce.kind + (ce.note?"／"+ce.note:"")) : "休会"}</p><p>一般質問は ${fmtMDJ(nq)} から。4日間で23人が登壇します。</p>`;
       else if (st.phase === "betweenQ") html += `<div class="big">きょうは休会日です</div><p>次の一般質問は ${fmtMDJ(nq)}(${speakersOf(nq).length}人)。下の日付ボタンで顔ぶれを確認できます。</p>`;
       else html += `<div class="big">一般質問は ${fmtMDJ(S.qDays[3])} で終わりました</div><p>きょうの会議: ${ce && ce.kind!=="休会" ? escapeHtml(ce.kind + (ce.note?"／"+ce.note:"")) : "休会"}</p>${nx?`<p>次の会議: ${fmtMDJ(nx.d)} ${escapeHtml(nx.kind)}${nx.note?"("+escapeHtml(nx.note)+")":""}</p>`:""}`;
@@ -926,11 +1006,13 @@ function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp
     tl.querySelectorAll("button.cell").forEach(b => b.addEventListener("click", () => renderPick(b.dataset.d)));
     mo.innerHTML = CAL.map((c,i) => { const [y,m,d] = c.d.split("-").map(Number); return (i===0||d===1) ? `<div>${m}月<span style="font-size:11px;margin-left:4px">${y}年／${warekiStr(y)}</span></div>` : `<div style="border-left-color:transparent"></div>`; }).join("");
     const ups = CAL.filter(c => c.d >= today && c.kind !== "休会").slice(0,3);
-    document.getElementById("upnext").innerHTML = ups.length ? ups.map(c => { const [,m,d]=c.d.split("-").map(Number); return `<div class="up"><div class="d">${m}/${d}<small>${weekday(c.d)}</small></div><div class="w">${fmtWareki(c.d)}${c.d===today?" · きょう":""}</div><div class="k">${escapeHtml(c.kind)}</div><div class="t">${escapeHtml(c.note||"")}</div></div>`; }).join("") : `<div class="up"><div class="k">会期は終了しました</div><div class="t">次の定例会は12月(令和8年第4回)の予定です。日程は市議会サイトで</div></div>`;
+    document.getElementById("upnext").innerHTML = ups.length ? ups.map(c => { const [,m,d]=c.d.split("-").map(Number); return `<div class="up"><div class="d">${m}/${d}<small>${weekday(c.d)}</small></div><div class="w">${fmtWareki(c.d)}${c.d===today?" · きょう":""}</div><div class="k">${escapeHtml(c.kind)}</div><div class="t">${escapeHtml(c.note||"")}</div></div>`; }).join("") : L
+      ? `<div class="up"><div class="k">${escapeHtml(S.nickname)}の会期は終了しました</div><div class="t">次の定例会は${escapeHtml(L.nickname)}(${escapeHtml(L.short)}・${fmtMD(L.start)}〜${fmtMD(L.end)})。日程に一般質問はありません。日程はページ上部${lActive() ? "" : "(会期に入ってから)"}と市議会サイトで</div></div>`
+      : `<div class="up"><div class="k">会期は終了しました</div><div class="t">次の定例会は12月(令和8年第4回)の予定です。日程は市議会サイトで</div></div>`;
   }
 
   function renderSources(){
-    const L = [
+    const LIST = [
       ["「令和8年下期(7月から12月まで)」ページ(更新日 2026年8月31日) — 通告書PDF・日割表の置き場", S.pageUrl],
       ["「令和8年第3回小金井市議会定例会一般質問」PDF(令和8年8月26日登録・25ページ) — 発言順・質問日(予定)・通告書", S.pdfUrl],
       ["「令和8年第3回小金井市議会定例会会議日割表」PDF(令和8年8月24日登録)", S.hiwariUrl],
@@ -942,10 +1024,20 @@ function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp
       ["会議録の検索と閲覧(更新日 2026年8月31日)", S.kaigirokuUrl],
       [`【市の公式サイトではありません】非公式会議録(YouTube字幕＋AI校正)。「終わった質問を読む」と全日程カレンダーのリンク先。会議一覧から日付ごとの公開ページを、各ページから発言開始位置を機械抽出(${fmtLong(DATA.rec.fetched)}／${fmtWareki(DATA.rec.fetched)}時点・毎日朝9時に取り直し)`, DATA.rec.site]
     ];
-    document.getElementById("src-list").innerHTML = L.map(([t,u]) => `<li>${escapeHtml(t)}<br><a href="${u}" target="_blank" rel="noopener">${u}</a></li>`).join("");
+    if (L) {   /* 一般質問の無い定例会(latest)の出典を先頭に足す */
+      const src = L.source || {};
+      LIST.unshift(...[
+        [`${L.nickname}: 開催ポスター「${L.official}を開催します」PDF — 委員会の開始時刻と「一般質問は行いません」(${fmtLong(L.fetched)}取得)`, L.posterUrl],
+        [`${L.nickname}: 「${L.official}会議日割表」PDF(${src.registered ? fmtLong(src.registered) + "登録" : "登録日の記載なし"}) — 会期と会議のある日(${fmtLong(L.fetched)}取得)`, src.hiwariUrl],
+        [`${L.nickname}: 市議会サイトの日程のページ(日割表とポスターの置き場) — 一般質問(通告書)のPDFは置かれていない(${fmtLong(L.fetched)}確認)`, src.pageUrl]
+      ].filter(([, u]) => u));
+      document.getElementById("src-note").textContent =
+        `すべて小金井市公式サイト。取得日 ${fmtLong(L.fetched)}(${L.nickname}の資料)・2026年9月7日(令和8年9月7日。${S.nickname}の資料)`;
+    }
+    document.getElementById("src-list").innerHTML = LIST.map(([t,u]) => `<li>${escapeHtml(t)}<br><a href="${u}" target="_blank" rel="noopener">${u}</a></li>`).join("");
   }
 
-  function renderAll(){ renderBoard(); renderTabs(); renderList(); renderRead(); renderCalendar(); }
+  function renderAll(){ renderHeader(); renderBoard(); renderTabs(); renderList(); renderRead(); renderCalendar(); }
   renderAll(); renderSources();
 })();
 </script>
