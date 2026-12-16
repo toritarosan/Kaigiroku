@@ -147,17 +147,17 @@ body{font-family:var(--gx-sans)}
   <p class="lead">本サイトの会議録は、音声認識とAIで自動生成しています。誤りは避けられません。だからこそ、<b>市議会の公式会議録</b>を「答え」にして、実際にどれだけ合っていたかを隠さず公開します。</p>
 
   <div class="hero">
-    <div class="big">96.4<span>%</span></div>
+    <div class="big">98.6<span>%</span></div>
     <div style="flex:1;min-width:230px;">
       <div class="t">話者ラベルの正解率（公式会議録との突合）</div>
-      <div class="d">令和8年第2回定例会（6月2日開会〜6月23日）の <b>18会議</b>・<b>1,981</b>発言ペアを1件ずつ照合。誤り <b>71件</b>（進行役の取次ぎがマージされた構造的な誤り 51・氏名の取り違え 20）を検出しました。</div>
+      <div class="d">令和8年第3回定例会（8月27日開会〜10月5日）の <b>32会議</b>・<b>3,169</b>発言ペアを1件ずつ照合。誤り <b>45件</b>（進行役の取次ぎがマージされた構造的な誤り 19・氏名の取り違え 26）を検出しました。</div>
     </div>
   </div>
 
   <div class="grid">
-    <div class="card"><div class="lbl">①話者</div><div class="v">96.4<span style="font-size:13px;">%</span></div><span class="pill on">公式突合済</span></div>
-    <div class="card"><div class="lbl">②用語</div><div class="v">99.69<span style="font-size:13px;">%</span></div><span class="pill on">公式突合済</span><div class="sub">同音異義123件+書換疑い3,030件 / 1,009,791字</div></div>
-    <div class="card"><div class="lbl">③抜け</div><div class="v">100.0<span style="font-size:13px;">%</span></div><span class="pill on">公式突合済</span><div class="sub">真の抜け0/2,662ターン</div></div>
+    <div class="card"><div class="lbl">①話者</div><div class="v">98.6<span style="font-size:13px;">%</span></div><span class="pill on">公式突合済</span></div>
+    <div class="card"><div class="lbl">②用語</div><div class="v">99.73<span style="font-size:13px;">%</span></div><span class="pill on">公式突合済</span><div class="sub">同音異義112件+書換疑い4,909件 / 1,826,050字</div></div>
+    <div class="card"><div class="lbl">③抜け</div><div class="v">100.0<span style="font-size:13px;">%</span></div><span class="pill on">公式突合済</span><div class="sub">真の抜け0/3,993ターン</div></div>
   </div>
 
   <h2>どうやって測っているか</h2>
@@ -169,28 +169,43 @@ body{font-family:var(--gx-sans)}
   </div>
   <p style="font-size:13px;color:var(--sub);">③の裁定が要るのは、公式会議録は逐語記録ではない（フィラー除去・整文・言い換えがある）ため、本サイトとの差分がそのまま「誤り」とは限らないからです。生の音声認識と照らして初めて、本当の誤りかどうかが分かります。</p>
 
-  <h2>会議ごとの実績（令和8年第2回定例会・18会議）</h2>
+  <h2>会議ごとの実績（令和8年第3回定例会・32会議）</h2>
   <table>
     <thead><tr><td>会議</td><td class="num">対応発言</td><td class="num">話者正解率</td><td class="num">内訳</td></tr></thead>
     <tbody>
-<tr><td>R8.6.2 予算特別委員会</td><td class="num">15</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
-<tr><td>R8.6.2 本会議</td><td class="num">121</td><td class="num">92.6%</td><td class="num"><span class="fx">構造9・取違0</span></td></tr>
-<tr><td>R8.6.4 本会議</td><td class="num">184</td><td class="num">97.3%</td><td class="num"><span class="fx">構造3・取違2</span></td></tr>
-<tr><td>R8.6.5 本会議</td><td class="num">166</td><td class="num">94.6%</td><td class="num"><span class="fx">構造7・取違2</span></td></tr>
-<tr><td>R8.6.8 本会議</td><td class="num">158</td><td class="num">96.8%</td><td class="num"><span class="fx">構造4・取違1</span></td></tr>
-<tr><td>R8.6.8 議会運営委員会</td><td class="num">14</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
-<tr><td>R8.6.9 本会議</td><td class="num">171</td><td class="num">97.1%</td><td class="num"><span class="fx">構造5・取違0</span></td></tr>
-<tr><td>R8.6.10 広報・広聴協議会</td><td class="num">77</td><td class="num">94.8%</td><td class="num"><span class="fx">構造2・取違2</span></td></tr>
-<tr><td>R8.6.11 厚生文教委員会</td><td class="num">209</td><td class="num">98.6%</td><td class="num"><span class="fx">構造3・取違0</span></td></tr>
-<tr><td>R8.6.12 建設環境委員会</td><td class="num">139</td><td class="num">98.6%</td><td class="num"><span class="fx">構造2・取違0</span></td></tr>
-<tr><td>R8.6.15 総務企画委員会</td><td class="num">92</td><td class="num">95.7%</td><td class="num"><span class="fx">構造1・取違3</span></td></tr>
-<tr><td>R8.6.16 議会運営委員会</td><td class="num">260</td><td class="num">95.0%</td><td class="num"><span class="fx">構造9・取違4</span></td></tr>
-<tr><td>R8.6.17 予算特別委員会</td><td class="num">164</td><td class="num">96.3%</td><td class="num"><span class="fx">構造2・取違4</span></td></tr>
-<tr><td>R8.6.18 庁舎等建設及び公共施設マネジメント推進調査特別委員会</td><td class="num">83</td><td class="num">98.8%</td><td class="num"><span class="fx">構造0・取違1</span></td></tr>
-<tr><td>R8.6.19 厚生文教委員会</td><td class="num">6</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
-<tr><td>R8.6.19 広報・広聴協議会</td><td class="num">44</td><td class="num">95.5%</td><td class="num"><span class="fx">構造1・取違1</span></td></tr>
-<tr><td>R8.6.19 議会運営委員会</td><td class="num">7</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
-<tr><td>R8.6.23 本会議</td><td class="num">71</td><td class="num">95.8%</td><td class="num"><span class="fx">構造3・取違0</span></td></tr>
+<tr><td>R8.8.27 本会議</td><td class="num">111</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.8.27 決算特別委員会</td><td class="num">17</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.8.27 議会運営委員会</td><td class="num">28</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.8.28 広報・広聴協議会</td><td class="num">159</td><td class="num">98.1%</td><td class="num"><span class="fx">構造1・取違2</span></td></tr>
+<tr><td>R8.8.31 予算特別委員会</td><td class="num">15</td><td class="num">73.3%</td><td class="num"><span class="fx">構造0・取違4</span></td></tr>
+<tr><td>R8.8.31 本会議</td><td class="num">46</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.9.1 本会議</td><td class="num">97</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.9.1 議会運営委員会</td><td class="num">19</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.9.2 本会議</td><td class="num">274</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.9.3 本会議</td><td class="num">226</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.9.4 本会議</td><td class="num">249</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.9.4 議会運営委員会</td><td class="num">4</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.9.7 本会議</td><td class="num">217</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.9.8 議会運営委員会</td><td class="num">198</td><td class="num">96.5%</td><td class="num"><span class="fx">構造6・取違1</span></td></tr>
+<tr><td>R8.9.9 厚生文教委員会</td><td class="num">182</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.9.10 建設環境委員会</td><td class="num">78</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.9.11 総務企画委員会</td><td class="num">104</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.9.14 予算特別委員会</td><td class="num">105</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.9.15 庁舎等建設及び公共施設マネジメント推進調査特別委員会</td><td class="num">121</td><td class="num">96.7%</td><td class="num"><span class="fx">構造2・取違2</span></td></tr>
+<tr><td>R8.9.16 庁舎等建設及び公共施設マネジメント推進調査特別委員会</td><td class="num">12</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.9.16 広報・広聴協議会</td><td class="num">195</td><td class="num">87.7%</td><td class="num"><span class="fx">構造10・取違14</span></td></tr>
+<tr><td>R8.9.16 総務企画委員会</td><td class="num">3</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.9.16 議会運営委員会</td><td class="num">10</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.9.18 本会議</td><td class="num">41</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.9.18 議会運営委員会</td><td class="num">7</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.9.25 決算特別委員会</td><td class="num">162</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.9.28 決算特別委員会</td><td class="num">130</td><td class="num">99.2%</td><td class="num"><span class="fx">構造0・取違1</span></td></tr>
+<tr><td>R8.9.29 決算特別委員会</td><td class="num">85</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.9.30 決算特別委員会</td><td class="num">110</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.10.1 決算特別委員会</td><td class="num">106</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.10.5 本会議</td><td class="num">47</td><td class="num">100.0%</td><td class="num"><span class="ok">誤りなし</span></td></tr>
+<tr><td>R8.10.5 議会運営委員会</td><td class="num">11</td><td class="num">81.8%</td><td class="num"><span class="fx">構造0・取違2</span></td></tr>
+
 
     </tbody>
   </table>
@@ -199,15 +214,15 @@ body{font-family:var(--gx-sans)}
   <div class="note">
     <div class="h">⚠ 読むときの注意</div>
     <ul>
-      <li><b>「答え」は市議会が公開した「未定稿」（校正中の公式会議録）です。</b>確定版が公開されると本文が一部変わるため、この数字も変わり得ます。確定版が出た時点で測り直します。</li><li>対象は<b>令和8年第2回定例会の18会議</b>。同定例会でも、速報版を作らず未定稿から直接公開した会議（6月23日の議会運営委員会）は比較対象がないため含みません。</li>
-      <li>①の誤り71件のうち<b>51件（72%）は、進行役の取次ぎ発言に次の人の発言が結合される構造的な誤り</b>で、氏名そのものの取り違え（20件）とは性質が異なります。</li>
+      <li><b>「答え」は市議会が公開した「未定稿」（校正中の公式会議録）です。</b>確定版が公開されると本文が一部変わるため、この数字も変わり得ます。確定版が出た時点で測り直します。</li><li>対象は<b>令和8年第3回定例会の32会議</b>。同定例会のうち議会運営委員会協議会（9月16日・9月18日・10月5日）は、市議会の未定稿の一覧に載っていないため含みません。動画ごとに分けて公開した会議（8月27日・9月18日・10月5日の本会議、10月5日の議会運営委員会）は、1つの会議にまとめて照合しています。</li>
+      <li>①の誤り45件のうち<b>19件（42%）は、進行役の取次ぎ発言に次の人の発言が結合される構造的な誤り</b>で、氏名そのものの取り違え（26件）とは性質が異なります。</li>
       <li>②はほとんどの差分が公式側の正当な言い換え・整文で、本サイトの誤りではありません。誤りとして数えたのは、生の音声認識と照らして裏付けが取れたものだけです。</li>
       <li>③「抜け」は、生の音声認識に存在する内容が本サイトから欠落しているかどうかで判定しています。</li>
     </ul>
   </div>
 
   <div class="foot">
-    <span>最終更新：2026-08-18 ／ 対象：令和8年第2回定例会 18会議・発言1,981件</span>
+    <span>最終更新：2026-12-16 ／ 対象：令和8年第3回定例会 32会議・発言3,169件</span>
     <span>検証手法：公式会議録×本サイト×生の音声認識の3者突合</span>
   </div>
 </div><!-- gx:footer:start --><footer class="gx-ft"><div class="gx-ft-in"><div class="gx-ft-row"><div><p class="gx-ft-n">小金井市議会 非公式会議録 β版</p><p>作成・運営：小金井市議会議員　ながとり太郎</p></div><ul><li><a href="https://www.city.koganei.tokyo.dbsr.jp/">小金井市議会 会議録検索システム<span class="gx-vh">（別のサイト）</span></a></li><li><a href="https://www.youtube.com/koganei_shigikai">小金井市議会 YouTubeチャンネル<span class="gx-vh">（別のサイト）</span></a></li></ul></div><p class="gx-ft-note">データの更新状況やAIの精度には限界があります。内容の正確性・最新性については公式情報をご確認ください。当サイトは、小金井市・市議会とは関係ありません。</p></div></footer><!-- gx:footer:end --><!-- gx:js:start --><script>(function(cfg){
