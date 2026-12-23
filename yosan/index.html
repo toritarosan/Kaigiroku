@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>小金井よさんラボ — 546億円。あなたのまちの、1年分。</title>
-<meta name="description" content="小金井市の令和8年度当初予算546億円を、さわって探検できるサイト。あなたの税金がどこへ行くのか、1日あたり何円なのか、一目でわかります。">
+<title>小金井よさんラボ — 597億円。あなたのまちの、1年分。</title>
+<meta name="description" content="小金井市の令和8年度予算（当初546億円、12月の補正後597億円）を、さわって探検できるサイト。あなたの税金がどこへ行くのか、1日あたり何円なのか、一目でわかります。">
 <meta name="robots" content="index, follow">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="theme-color" content="#0B4A3E">
-<meta property="og:title" content="小金井よさんラボ — 546億円。あなたのまちの、1年分。">
+<meta property="og:title" content="小金井よさんラボ — 597億円。あなたのまちの、1年分。">
 <meta property="og:description" content="小金井市の予算を、さわって探検。たこあげ大会の公園使用料まで潜れます。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://toritarosan.github.io/Kaigiroku/yosan/">
 <meta property="og:site_name" content="小金井よさんラボ">
 <meta property="og:image" content="https://toritarosan.github.io/koganei-yosan-dashboard/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="小金井よさんラボ — 546億円。あなたのまちの、1年分。">
+<meta name="twitter:title" content="小金井よさんラボ — 597億円。あなたのまちの、1年分。">
 <meta name="twitter:description" content="小金井市の予算を、さわって探検できるサイト。">
 <meta name="twitter:image" content="https://toritarosan.github.io/koganei-yosan-dashboard/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B4A3E'/%3E%3Crect x='7' y='16' width='4' height='9' rx='1' fill='%2300A388'/%3E%3Crect x='14' y='11' width='4' height='14' rx='1' fill='%234DC1E6'/%3E%3Crect x='21' y='7' width='4' height='18' rx='1' fill='%23F5A623'/%3E%3C/svg%3E">
@@ -208,6 +208,56 @@ footer a{color:var(--green-deep)}
 }
 .ask-box input{min-width:0}
 </style>
+<style id="hosei-css">
+.modebar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.modebar-in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.modebtns{display:flex;border:1px solid var(--green-deep);border-radius:var(--r)}
+.modebtns button{font:500 14px 'Noto Sans JP',sans-serif;padding:9px 16px;min-height:44px;border:0;background:var(--card);color:var(--green-deep);cursor:pointer;white-space:nowrap}
+.modebtns button[aria-pressed=true]{background:var(--green-deep);color:#fff}
+.modebtns button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.modebar+.wrap .stats{margin-top:28px}
+.is-tosho .m-only,.is-tosho .kandiff{display:none}
+section{scroll-margin-top:56px}
+#revmode{font-size:14px;color:var(--sub);margin-top:10px}
+.hs-h{font-size:18px;font-weight:800;margin-top:36px}
+.hsbar{display:flex;gap:2px;height:48px;margin-top:14px;border-radius:var(--r-sm);overflow:hidden}
+.hslist{margin-top:14px;border-top:1px solid var(--line)}
+.hslist>div{display:grid;grid-template-columns:13em 7em 1fr;gap:2px 16px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
+.hslist dt{font-weight:700;font-size:15px}
+.hslist .sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+.hslist .hv{font-weight:900;font-size:18px;color:var(--green-deep);text-align:right;font-variant-numeric:tabular-nums}
+.hslist .hd{font-size:14px;color:var(--sub)}
+.hs-note{margin-top:16px;font-size:15px;max-width:44em}
+.rounds{list-style:none;margin-top:12px;border-top:2px solid var(--green-deep)}
+.round{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:15em 1fr;gap:4px 28px}
+.r-h{display:grid;align-content:start}
+.r-no{font-weight:800;font-size:17px}
+.r-day{font-size:13px;color:var(--sub)}
+.r-v{font-size:22px;font-weight:900;color:var(--green-deep);font-variant-numeric:tabular-nums}
+.round ul{list-style:none}
+.round ul li{display:flex;justify-content:space-between;gap:16px;padding:4px 0;font-size:14.5px;line-height:1.6}
+.round ul li b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.round details{grid-column:2}
+.round summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--green-deep);padding:8px 0}
+.round .r-all{border-left:3px solid var(--line);padding-left:14px}
+.round .r-all li{font-size:13.5px}
+.round .r-all li.g{color:var(--sub);font-size:12.5px;padding-top:10px}
+.kandiff ul{list-style:none;margin-top:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 28px}
+.kandiff li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.kandiff li b{font-variant-numeric:tabular-nums}
+.kandiff i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.rcard .rh{font-size:13px;color:var(--ink);margin-top:4px;font-weight:500}
+@media(max-width:640px){
+  .modebar-l{display:none}
+  .modebar-in{padding:8px 16px}
+  .modebtns{width:100%}.modebtns button{flex:1;padding:8px 6px}
+  .modebar-d{font-size:12px}
+  section{scroll-margin-top:92px}
+  .hslist>div{grid-template-columns:1fr auto}.hslist .hd{grid-column:1/-1}
+  .round{grid-template-columns:1fr}.round details{grid-column:1}
+  .r-h{grid-template-columns:auto 1fr;gap:0 10px;align-items:baseline}.r-v{grid-column:1/-1}
+}
+</style>
 <style id="netacard-css">
 .netacard{display:block;margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;color:var(--ink);text-decoration:none;max-width:640px}
 .netacard:hover,.netacard:focus-visible{border-color:var(--green-deep)}
@@ -239,27 +289,36 @@ footer a{color:var(--green-deep)}
 <!-- ═══ Hero ═══ -->
 <div class="hero">
   <div class="wrap">
-    <div class="label">小金井市 令和8年度 一般会計当初予算</div>
+    <div class="label">小金井市 令和8年度 一般会計予算</div>
     <div class="big"><span id="counter">0</span><small>億円</small></div>
     <div class="tag">あなたのまちの、1年分。</div>
-    <div class="note">前年度より +22億円（+4.2%）。この546億円がどこへ行くのか、さわって確かめられます。</div>
-    <div class="note">このページは当初予算を紹介しています。年度途中の補正予算は含みません。</div>
+    <div class="note" id="heronote"></div>
     <div class="credit">作成・運営：小金井市議会議員　ながとり太郎</div>
   </div>
   <div class="scroll-cue">▼ スクロールして探検</div>
 </div>
+
+<!-- ═══ 当初／補正後の切り替え ═══ -->
+<div class="modebar"><div class="modebar-in">
+  <span class="modebar-l" id="modelabel">表示する予算</span>
+  <div class="modebtns" role="group" aria-labelledby="modelabel">
+    <button type="button" data-mode="hosei" aria-pressed="true">補正後 <b>597億円</b></button>
+    <button type="button" data-mode="tosho" aria-pressed="false">当初 <b>546億円</b></button>
+  </div>
+  <span class="modebar-d">補正後＝第7回まで（2026年12月18日可決）</span>
+</div></div>
 
 <div class="wrap">
   <!-- ═══ Stats ═══ -->
   <div class="stats">
     <div class="stat">
       <div class="k">市民1人あたり</div>
-      <div class="v">45.5<small>万円/年</small></div>
+      <div class="v"><span id="st-year">49.8</span><small>万円/年</small></div>
       <div class="d">人口約12万人で割ると</div>
     </div>
     <div class="stat">
       <div class="k">1日あたりに直すと</div>
-      <div class="v">1,246<small>円/日</small></div>
+      <div class="v"><span id="st-day">1,363</span><small>円/日</small></div>
       <div class="d">毎日ランチ1回分の公共サービス</div>
     </div>
     <div class="stat">
@@ -278,10 +337,23 @@ footer a{color:var(--green-deep)}
     </ul>
   </div>
 
+  <!-- ═══ 補正予算でどう変わったか ═══ -->
+  <section id="hosei-sec">
+    <h2>予算は年度の途中で、<span class="accent">51億円ふえた</span>。</h2>
+    <p class="lede">市の予算は、年度の途中で「補正予算」として組み直されます。令和8年度は12月までに7回。当初の546億円は、597億円になりました。</p>
+    <h3 class="hs-h">ふえた51億円の中身</h3>
+    <div class="hsbar" id="hsbar" role="img"></div>
+    <dl class="hslist" id="hslist"></dl>
+    <p class="hs-note" id="hsnote"></p>
+    <h3 class="hs-h">7回の補正と、主な中身</h3>
+    <ol class="rounds" id="rounds"></ol>
+  </section>
+
   <!-- ═══ 歳入（税金はどこから来る） ═══ -->
   <section id="revenue-sec">
-    <h2>546億円は、<span class="accent">どこから来る</span>？</h2>
+    <h2><span class="m-oku">597億円</span>は、<span class="accent">どこから来る</span>？</h2>
     <p class="lede">まちのお金の入り口。帯の幅が金額の大きさです。<b style="color:var(--green-deep)">緑＝市が自前で集めるお金（自主財源）</b>、グレー＝国や都の補助金・交付金、市の借入金など（依存財源）。</p>
+    <p class="m-only" id="revmode"></p>
     <div class="kanbar" id="revbar"></div>
     <div class="kanlegend" id="revlegend"></div>
     <div class="depbar" id="depbar"></div>
@@ -290,10 +362,11 @@ footer a{color:var(--green-deep)}
 
   <!-- ═══ 款バー ═══ -->
   <section id="overview">
-    <h2>その546億円は、<span class="accent">13の分野</span>へ。</h2>
+    <h2>その<span class="m-oku">597億円</span>は、<span class="accent">13の分野</span>へ。</h2>
     <p class="lede">帯の幅がそのまま金額の大きさ。タップすると下の地図でその分野に潜れます。</p>
     <div class="kanbar" id="kanbar"></div>
     <div class="kanlegend" id="kanlegend"></div>
+    <div class="kandiff" id="kandiff"></div>
   </section>
 
   <!-- ═══ Treemap ═══ -->
@@ -301,16 +374,16 @@ footer a{color:var(--green-deep)}
     <h2>お金の使いみちを、<span class="accent">さわって探検</span>。</h2>
     <p class="lede">四角の大きさ＝金額。クリック（タップ）でどんどん深く潜れます。「たこあげ大会の公園使用料 13.7万円（画面では約14万円）」まで辿り着けたらあなたは予算マスター。</p>
     <div id="treemap"></div>
-    <div class="tm-hint">左上のパンくずで戻れます ／ 金額の単位はすべて円換算表示</div>
+    <div class="tm-hint">左上のパンくずで戻れます ／ 金額の単位はすべて円換算表示<span class="m-only"> ／ 補正で変わったところは「補正」の金額が出ます</span></div>
   </section>
 
   <!-- ═══ 検索・AI (M4) ═══ -->
   <section id="ask">
     <h2>予算に、<span class="accent">聞いてみる</span>。</h2>
-    <p class="lede">「保育園にいくら？」「ゴミ収集の予算は？」— 気になることばで探せます。520の事業から、根拠つきで見つけます。</p>
+    <p class="lede">「保育園にいくら？」「ゴミ収集の予算は？」— 気になることばで探せます。<span id="flatn">536</span>の事業から、根拠つきで見つけます。</p>
     <div class="ask-box">
       <input id="q" placeholder="例：子育て支援、道路、防災、高齢者…" autocomplete="off"
-             onkeydown="if(event.key==='Enter')doSearch()">
+             onkeydown="if(event.key==='Enter'&&!event.isComposing)doSearch()">
       <button onclick="doSearch()">さがす</button>
     </div>
     <div class="chips" id="chips"></div>
@@ -321,7 +394,7 @@ footer a{color:var(--green-deep)}
   <!-- ═══ 税金シミュレータ (M2) ═══ -->
   <section id="sim-sec">
     <h2>あなたの税金は、<span class="accent">どこへ？</span></h2>
-    <p class="lede">年収を動かすと、1年間に納める市民税と、それが1日あたりどう使われているかがわかります。</p>
+    <p class="lede">年収を動かすと、1年間に納める市民税と、それが1日あたりどう使われているかがわかります。内訳は当初予算の割合で計算しています。</p>
     <div class="sim">
       <div class="sim-ctrl">
         <label>年収 <b id="incomeLabel">500万円</b></label>
@@ -351,7 +424,7 @@ footer a{color:var(--green-deep)}
         <p><b>考慮していない点（このため実際と差が出ます）</b><br>
         扶養控除・配偶者控除・生命保険料控除・医療費控除などの各種控除、調整控除、ふるさと納税等。これらがある方は実際の税額はもっと低くなります。</p>
         <p><b>「1日あたりの内訳」について</b><br>
-        算出した市民税を365で割り、<b>実際の令和8年度歳出の分野別構成比</b>（検算済みの予算データ）で按分した目安です。あなたが納めた税がその分野に直接使われる、という意味ではなく「もし税額を歳出比で割り振ると」という参考値です。</p>
+        算出した市民税を365で割り、<b>令和8年度当初予算の歳出の分野別構成比</b>（検算済みの予算データ）で按分した目安です。あなたが納めた税がその分野に直接使われる、という意味ではなく「もし税額を歳出比で割り振ると」という参考値です。</p>
       </div>
     </details>
   </section>
@@ -359,7 +432,7 @@ footer a{color:var(--green-deep)}
   <!-- ═══ ガチャ ═══ -->
   <section id="gacha-sec">
     <h2>今日の<span class="accent">予算ガチャ</span>。</h2>
-    <p class="lede">約4,500件の使いみちから1つ、ランダムにご紹介。意外な発見をどうぞ。</p>
+    <p class="lede">約<span id="leafn">4,500</span>件の使いみちから1つ、ランダムにご紹介。意外な発見をどうぞ。</p>
     <div class="gacha">
       <h3>🎰 まわしてみる</h3>
       <p>知らなかった「まちの仕事」に出会えます</p>
@@ -378,9 +451,9 @@ footer a{color:var(--green-deep)}
   <!-- ═══ 推移 (M6) ═══ -->
   <section id="trend-sec">
     <h2>4年間で、<span class="accent">こう変わった</span>。</h2>
-    <p class="lede">令和5年度から8年度までの当初予算総額と、分野別の移り変わり。棒にカーソルを合わせると内訳が出ます。</p>
+    <p class="lede">棒は、令和5年度から8年度までの当初予算と分野別の内訳。線は、補正予算を足した後の総額です。令和8年度はまだ年度の途中（第7回まで）なので、年度末まで足した過去の3年とそのままは比べられません。</p>
     <div id="trendchart"></div>
-    <h3 class="rank-h">令和7 → 令和8年度で、増えた分野・減った分野</h3>
+    <h3 class="rank-h">当初予算どうしの比較: 令和7 → 令和8年度で、増えた分野・減った分野</h3>
     <div class="ranks" id="ranks"></div>
   </section>
 
@@ -403,10 +476,10 @@ footer a{color:var(--green-deep)}
   </section>
 
   <footer>
-    <p><b>小金井よさんラボ</b> — 小金井市 令和8年度当初予算を、さわって探検</p>
+    <p><b>小金井よさんラボ</b> — 小金井市 令和8年度予算を、さわって探検</p>
     <p style="margin-top:8px">作成・運営：小金井市議会議員　ながとり太郎</p>
     <p style="margin-top:12px;font-size:11.5px;opacity:.85">
-    本サイトのデータは、小金井市が公開している当初予算書（令和8年度事項別明細書）をもとに、作成者が独自にデータ化・可視化したものです。推移も各年度の当初予算を比較し、年度途中の補正予算は含みません。全階層を検算していますが、抽出・変換の過程で誤りが含まれる可能性があります。小金井市が作成・承認した<b>公式のものではありません</b>。<br>
+    本サイトのデータは、小金井市が公開している当初予算書（令和8年度事項別明細書）と、市議会に提出された一般会計補正予算（第1回〜第7回、いずれも原案可決）の議案をもとに、作成者が独自にデータ化・可視化したものです。「補正後」は当初予算に第1回から第7回までを足した額で、実際に使った額（決算）ではありません。特別会計は含みません。補正後の総額と分野別の額は、市の<a href="https://www.city.koganei.lg.jp/shisei/zaiseiyosan/yosan/ohseiyosan/hoseiyosan_08.html" target="_blank" rel="noopener">「補正予算の概要」</a>と一致することを確かめています。全階層を検算していますが、抽出・変換の過程で誤りが含まれる可能性があります。小金井市が作成・承認した<b>公式のものではありません</b>。<br>
     金額は千円単位の予算書値を円換算して表示しています。工事請負費の一部は原本で内訳金額が非表示（入札前）のため、節の合計のみ表示しています。「あなたの税金は、どこへ？」の税額は概算です。<br>
     正確・最新の情報は<a href="https://www.city.koganei.lg.jp/" target="_blank" rel="noopener">小金井市公式サイト</a>や予算書をご確認ください。本サイトの内容に基づく判断・行動について、作成者は一切の責任を負いません。<br>
     当サイトは、小金井市・市議会とは関係ありません。数値の誤りにお気づきの際はお知らせいただけると幸いです。</p>
@@ -439,29 +512,79 @@ function countUp(el, target, dur=1800){
   // バックグラウンドタブ等でrAFが止まっても最終値は保証する
   setTimeout(()=>{ el.textContent = target.toLocaleString(); }, dur + 200);
 }
-countUp(document.getElementById('counter'), 546);
+countUp(document.getElementById('counter'), 597);
 
 // ── AIエンドポイント（未設定＝検索のみ。デプロイ後にURLを入れるとAI要約が有効化）──
 const AI_ENDPOINT = ""; // 例: "https://yosan-ai.xxx.workers.dev"
 
 // ── データ読み込み ──
-let DATA = null, LEAVES = [], FLAT = [];
-fetch('data/r8.json', {cache:'reload'}).then(r=>r.json()).then(d=>{
-  DATA = d;
-  FLAT = d.flat.map(x=>({...x, pstr:x.p.join(''), all:x.n+' '+x.s+' '+x.p.join('')}));
-  buildRevenue(d.revenue);
-  buildKanbar(d);
-  buildTreemap(d);
-  collectLeaves(d.tree, []);
+let DATA = null, LEAVES = [], FLAT = [];      // DATA＝当初予算（税の試算・推移の基準。切り替えても変えない）
+let HOSEI = null, VIEW = null, MODE = 'hosei';
+const sgn = v => (v>=0?'+':'−') + fmt(Math.abs(v));
+function setMode(m){
+  MODE = m;
+  VIEW = m==='hosei' ? HOSEI : DATA;
+  document.body.classList.toggle('is-tosho', m==='tosho');
+  document.querySelectorAll('.modebtns button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.mode===m));
+  const oku = Math.round(VIEW.total/100000);
+  document.getElementById('counter').textContent = oku.toLocaleString();
+  document.querySelectorAll('.m-oku').forEach(e=>e.textContent = oku+'億円');
+  document.getElementById('heronote').textContent = m==='hosei'
+    ? '当初の546億円に、12月までの7回の補正予算（+51億円）を足した額です。この597億円がどこへ行くのか、さわって確かめられます。'
+    : '年度のはじめに決めた予算です。前年度の当初より +22億円（+4.2%）。この546億円がどこへ行くのか、さわって確かめられます。';
+  document.getElementById('st-year').textContent = (VIEW.total/120000/10).toFixed(1);   // 人口約12万人
+  document.getElementById('st-day').textContent = Math.floor(VIEW.total*1000/120000/365).toLocaleString();
+  FLAT = VIEW.flat.map(x=>({...x, pstr:x.p.join(''), all:x.n+' '+x.s+' '+x.p.join('')}));
+  document.getElementById('flatn').textContent = FLAT.length;
+  LEAVES = []; collectLeaves(VIEW.tree, []);
+  document.getElementById('leafn').textContent = (Math.round(LEAVES.length/100)*100).toLocaleString();
+  document.getElementById('gacha-result').innerHTML = '';
+  buildRevenue(VIEW.revenue);
+  buildKanbar(VIEW);
+  buildTreemap(VIEW);
+  const top = [...VIEW.tree].sort((a,b)=>b.v-a.v)[0];
+  document.getElementById('topkan').textContent = top.n;
+  document.getElementById('topkan-d').textContent =
+    `${fmt(top.v)}（全体の${(top.v/VIEW.total*100).toFixed(0)}%）— 福祉・子育てなど`;
+  if (document.getElementById('results').innerHTML) runSearch();
+}
+Promise.all(['data/r8.json','data/r8_hosei.json'].map(u=>fetch(u,{cache:'reload'}).then(r=>r.json()))).then(([d,h])=>{
+  DATA = d; HOSEI = h;
   renderChips();
+  buildHosei(h);
+  setMode('hosei');
   updateSim();
   buildTrend(d.trend);
   buildNewProjects();
-  const top = [...d.tree].sort((a,b)=>b.v-a.v)[0];
-  document.getElementById('topkan').textContent = top.n;
-  document.getElementById('topkan-d').textContent =
-    `${fmt(top.v)}（全体の${(top.v/d.total*100).toFixed(0)}%）— 福祉・子育てなど`;
+  document.querySelectorAll('.modebtns button').forEach(b=>b.addEventListener('click', ()=>{ if(b.dataset.mode!==MODE) setMode(b.dataset.mode); }));
 });
+
+// ── 補正予算の章 ──
+const HS_CATS = [
+  ['事業など','事業・サービスなど','物価高騰対策、障害福祉、保育、学校の工事、消防など','#00A388'],
+  ['基金への積立','基金への積立','市の「貯金」に入れるお金。財政調整基金、庁舎建設基金など','#4A6FA5'],
+  ['国・都への返還金','国・都への返還金','前の年度にもらった補助金などを精算して返すお金','#748089'],
+  ['予備費','予備費','急な出費にそなえるお金','#C9D2CC'],
+];
+function buildHosei(h){
+  const add = h.total - h.base;
+  const bar = document.getElementById('hsbar');
+  bar.innerHTML = HS_CATS.map(([k,n,,c])=>`<div style="width:${h.cat[k]/add*100}%;background:${c}"></div>`).join('');
+  bar.setAttribute('aria-label', HS_CATS.map(([k,n])=>`${n} ${fmt(h.cat[k])}`).join('、'));
+  document.getElementById('hslist').innerHTML = HS_CATS.map(([k,n,d,c])=>
+    `<div><dt><span class="sw" style="background:${c}"></span>${n}</dt><dd class="hv">${sgn(h.cat[k])}</dd><dd class="hd">${d}</dd></div>`).join('');
+  document.getElementById('hsnote').innerHTML =
+    `51億円がまるごと新しいサービスになったわけではありません。基金には${fmt(h.cat['基金への積立'])}を積み立てる一方、`
+    + `補正の財源として基金から${fmt(h.kikin_in)}を取りくずしています。`;
+  document.getElementById('rounds').innerHTML = h.rounds.map(r=>{
+    const li = (n,v)=>`<li><span>${n}</span><b>${sgn(v)}</b></li>`;
+    let gp=''; const all = r.all.map(i=>{ const g=i.k===i.m?i.k:`${i.k} › ${i.m}`; const hd=g!==gp?`<li class="g">${g}</li>`:''; gp=g; return hd+li(i.n,i.v); }).join('');
+    return `<li class="round">
+      <div class="r-h"><span class="r-no">第${r.no}回</span><span class="r-day">${r.day}可決（${r.kai}）</span><b class="r-v">${sgn(r.v)}</b></div>
+      <ul class="r-main">${r.main.map(x=>li(x.n,x.v)).join('')}${r.rest?li('そのほか',r.rest):''}${r.yobi?li('予備費',r.yobi):''}</ul>
+      ${r.rest?`<details><summary>${r.all.length}件すべて見る</summary><ul class="r-all">${all}</ul></details>`:''}
+    </li>`; }).join('');
+}
 
 // ── 検索・AI (M4) ──
 const SYN = {
@@ -480,6 +603,7 @@ function renderChips(){
   document.getElementById('chips').innerHTML =
     CHIPS.map(c=>`<span class="chip" onclick="chipSearch('${c}')">${c}</span>`).join('');
 }
+function runSearch(){ doSearch(true); }
 function chipSearch(t){ document.getElementById('q').value = t; doSearch(); }
 
 function bigrams(s){ const g=[]; s=s.replace(/\s+/g,''); for(let i=0;i<s.length-1;i++)g.push(s.slice(i,i+2)); return g; }
@@ -495,7 +619,7 @@ function scoreDoc(d, terms, raw){
   }
   return sc;
 }
-function doSearch(){
+function doSearch(stay){
   const raw = document.getElementById('q').value.trim();
   if(!raw) return;
   let terms = [raw];
@@ -512,7 +636,7 @@ function doSearch(){
   const top = scored.slice(0,10).map(x=>x.d);
   renderResults(top, raw);
   if(AI_ENDPOINT && top.length) askAI(raw, top);
-  document.getElementById('ask').scrollIntoView({behavior:'smooth'});
+  if(stay!==true) document.getElementById('ask').scrollIntoView({behavior:'smooth'});
 }
 function renderResults(list, raw){
   const el = document.getElementById('results');
@@ -527,6 +651,7 @@ function renderResults(list, raw){
       <div class="rpath">${d.p.join(' › ')}</div>
       <div class="rname">${d.n}${d.t?`<span class="rt">${d.t}</span>`:''}</div>
       <div class="ramt">${fmt(d.v)}</div>
+      ${d.h?`<div class="rh">${d.new?`第${d.new}回補正で新しく追加`:`当初 ${fmt(d.v-d.h.reduce((a,x)=>a+x[1],0))}`}　${d.h.map(x=>`第${x[0]}回 ${sgn(x[1])}`).join('、')}</div>`:''}
       <div class="rsetsu"><b>内訳:</b> ${setsuTxt}${d.s.split(' ').length>6?' …':''}</div>
     </div>`;
   }).join('');
@@ -554,6 +679,7 @@ const REV_IZON  = ['#3A4A63','#4E6180','#647A9B','#8496B2','#A3B2C8','#C0CBDA','
 function buildRevenue(rev){
   const bar = document.getElementById('revbar');
   const leg = document.getElementById('revlegend');
+  bar.innerHTML = leg.innerHTML = '';
   let ji = 0, iz = 0;
   rev.kans.forEach(k=>{
     const w = k.v / rev.total * 100;
@@ -562,7 +688,7 @@ function buildRevenue(rev){
     const seg = document.createElement('div');
     seg.style.width = w + '%';
     seg.style.background = col;
-    seg.title = `${k.n} ${fmt(k.v)} (${w.toFixed(1)}%) ${k.j?'自主財源':'依存財源'}`;
+    seg.title = `${k.n} ${fmt(k.v)} (${w.toFixed(1)}%) ${k.j?'自主財源':'依存財源'}${k.d?` 補正 ${sgn(k.d)}`:''}`;
     bar.appendChild(seg);
     if (w >= 2){
       const li = document.createElement('span');
@@ -575,6 +701,8 @@ function buildRevenue(rev){
     `<div style="width:${jp}%;background:#12886E">自主財源 ${jp.toFixed(0)}%</div>
      <div style="width:${ip}%;background:#647A9B">依存財源 ${ip.toFixed(0)}%</div>`;
   const shizei = rev.kans.find(k=>k.n==='市税');
+  document.getElementById('revmode').textContent = '補正でふえた主な財源: '
+    + rev.kans.filter(k=>k.d>=1e5).sort((a,b)=>b.d-a.d).map(k=>`${k.n} ${sgn(k.d)}${{'繰越金':'（前の年度から繰りこしたお金）','繰入金':'（主に基金の取りくずし）'}[k.n]||''}`).join('、') + '。市税の額は変わっていません。';
   document.getElementById('depnote').innerHTML =
     `小金井市は歳入の <b>${jp.toFixed(0)}%（${fmt(rev.jishu)}）</b> を、市税など自前で集めるお金（自主財源）でまかなっています。`
     + `いちばん大きな財源は<b>市税 ${fmt(shizei.v)}（全体の${(shizei.v/rev.total*100).toFixed(0)}%）</b>。`
@@ -585,12 +713,13 @@ function buildRevenue(rev){
 function buildKanbar(d){
   const bar = document.getElementById('kanbar');
   const leg = document.getElementById('kanlegend');
+  bar.innerHTML = leg.innerHTML = '';
   d.tree.forEach(k=>{
     const w = k.v / d.total * 100;
     const seg = document.createElement('div');
     seg.style.width = w + '%';
     seg.style.background = KAN_COLORS[k.n] || '#999';
-    seg.title = `${k.n} ${fmt(k.v)} (${w.toFixed(1)}%)`;
+    seg.title = `${k.n} ${fmt(k.v)} (${w.toFixed(1)}%)${k.d?` 補正 ${sgn(k.d)}`:''}`;
     seg.onclick = ()=>{ document.getElementById('explore').scrollIntoView(); drillTo(k.n); };
     bar.appendChild(seg);
     if (w >= 1.5){
@@ -599,6 +728,14 @@ function buildKanbar(d){
       leg.appendChild(li);
     }
   });
+  buildKandiff(d);
+}
+
+// ── 分野ごとの補正 ──
+function buildKandiff(d){
+  const a = d.tree.filter(k=>k.d).sort((x,y)=>y.d-x.d);
+  document.getElementById('kandiff').innerHTML = !a.length ? '' :
+    `<h3 class="hs-h">補正で変わった分野</h3><ul>${a.map(k=>`<li><span><i style="background:${KAN_COLORS[k.n]||'#999'}"></i>${k.n}</span><b>${sgn(k.d)}</b></li>`).join('')}</ul>`;
 }
 
 // ── ツリーマップ ──
@@ -607,10 +744,11 @@ function toEc(node){
   const out = {name:node.n, value:node.v};
   if (node.c && node.c.length) out.children = node.c.map(toEc);
   if (node.nd) out.name += '（内訳非表示）';
+  if (node.d) out.d = node.d;
   return out;
 }
 function buildTreemap(d){
-  chart = echarts.init(document.getElementById('treemap'));
+  if (!chart){ chart = echarts.init(document.getElementById('treemap')); window.addEventListener('resize', ()=>chart.resize()); }
   const data = d.tree.map(k=>{
     const e = toEc(k);
     e.itemStyle = {color: KAN_COLORS[k.n] || '#999'};
@@ -618,24 +756,20 @@ function buildTreemap(d){
   });
   chart.setOption({
     textStyle:{fontFamily:'"Noto Sans JP",sans-serif'},
-    tooltip:{formatter:p=>`${p.name}<br><b>${fmt(p.value)}</b>`},
+    tooltip:{formatter:p=>`${p.name}<br><b>${fmt(p.value)}</b>${p.data&&p.data.d?`<br>うち補正 ${sgn(p.data.d)}`:''}`},
     series:[{
       type:'treemap', data, leafDepth:1, roam:false,
       breadcrumb:{show:true, top:8, left:8, itemStyle:{color:'#0B4A3E', textStyle:{color:'#fff'}}},
-      label:{show:true, formatter:p=>`${p.name}\n${fmt(p.value)}`, fontSize:12, fontWeight:600,
+      label:{show:true, formatter:p=>`${p.name}\n${fmt(p.value)}${p.data&&p.data.d?`\n補正 ${sgn(p.data.d)}`:''}`, fontSize:12, fontWeight:600,
              overflow:'truncate'},
       upperLabel:{show:true, height:26, formatter:p=>p.name, fontSize:12, fontWeight:700,
                   color:'#fff', backgroundColor:'transparent'},
       itemStyle:{borderColor:'#fff', borderWidth:1.5, gapWidth:1.5},
       levels:[
         {itemStyle:{borderWidth:0, gapWidth:2}},
-        {colorSaturation:[0.35,0.6]},
-        {colorSaturation:[0.3,0.55]},
-        {colorSaturation:[0.25,0.5]},
       ],
     }],
-  });
-  window.addEventListener('resize', ()=>chart.resize());
+  }, true);
 }
 function drillTo(kanName){
   // ECharts treemapのAPIでルート直下へズーム
@@ -718,13 +852,21 @@ function buildTrend(tr){
     const other = tr.years.map((_,i)=>+(rest.reduce((a,k)=>a+k.v[i],0)/100000).toFixed(1));
     series.push({name:'その他', type:'bar', stack:'t', itemStyle:{color:'#C9D2CC'}, data:other});
   }
+  series.push({name:'補正後の総額', type:'line', color:'#17322B', symbol:'circle', symbolSize:9, lineStyle:{width:2},
+    label:{show:true, position:'top', fontWeight:700, fontSize:12, color:'#17322B',
+      formatter:p=>Math.round(p.value)+'億円'+(p.dataIndex===3?'\n（第7回まで）':'')},
+    data:tr.years.map((y,i)=>{ const v=+(HOSEI.final[y][0]/100000).toFixed(1);
+      return i<3 ? v : {value:v, symbol:'emptyCircle', symbolSize:11}; })});
+  // 令和8年度は年度の途中なので、線でつながず点だけにする
+  const ln = series[series.length-1], last = ln.data.pop(); ln.data.push('-');
+  series.push({...ln, lineStyle:{width:0}, data:['-','-','-',last]});
   trendChart = echarts.init(document.getElementById('trendchart'));
   trendChart.setOption({
     textStyle:{fontFamily:'"Noto Sans JP",sans-serif'},
     tooltip:{trigger:'axis', axisPointer:{type:'shadow'},
-      valueFormatter:v=>v+'億円'},
+      valueFormatter:v=>(v==='-'||v==null)?'—':v+'億円'},
     legend:{bottom:0, itemWidth:12, itemHeight:12, textStyle:{fontSize:11}},
-    grid:{left:52, right:16, top:40, bottom:56},
+    grid:{left:52, right:16, top:52, bottom:84},
     xAxis:{type:'category', data:labels, axisTick:{show:false}},
     yAxis:{type:'value', name:'億円', nameGap:16, axisLabel:{formatter:'{value}'}},
     series,
